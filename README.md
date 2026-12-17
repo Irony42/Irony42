@@ -26,8 +26,26 @@ OPTIONS
               Scala (Akka HTTP), Node.js (Express, Koa, NestJS). MySQL,
               MongoDB, Redis.
 
-       --platform
-              AWS, Docker, Kubernetes, Terraform, Jenkins.
+       --aws  EKS, Aurora MySQL, ElastiCache (Redis), OpenSearch,
+              DynamoDB, S3 behind CloudFront, SNS, IAM. Production,
+              preprod, a pentest environment and a disaster-recovery
+              environment.
+
+       --kubernetes
+              About thirty services on EKS behind an NGINX ingress,
+              scaled by horizontal pod autoscalers and the cluster
+              autoscaler, with metrics-server, Prometheus and cron
+              jobs. Pods reach AWS through IAM roles for service
+              accounts.
+
+       --terraform
+              The AWS side as code: one module per component (EKS,
+              Aurora, ElastiCache, OpenSearch, DynamoDB, CDN, logs),
+              state in S3. The same code, with other variables, builds
+              the disaster-recovery environment.
+
+       --build
+              Docker, Jenkins.
 
        --sso  SAML, OpenID Connect, OAuth2.
 
@@ -35,19 +53,22 @@ OPTIONS
        --node Node.js 24, Express, Hono, Zod, SQLite. sharp and ffmpeg
               for photos and videos.
 
-       --web  React, Vite, TanStack Query, Astro, service workers. Pages
-              checked with axe (WCAG 2.2 AA) and Lighthouse.
+       --web  React, Vite, TanStack Query, Astro, Svelte 5, service
+              workers. Pages checked with axe (WCAG 2.2 AA) and
+              Lighthouse. Interfaces in seven languages.
 
-       --edge Cloudflare Workers, Durable Objects.
+       --edge Cloudflare Workers: cron triggers, static assets, Durable
+              Objects.
 
        --dotnet
-              C#, .NET 10, WinForms and WebView2, xUnit.
+              C#, .NET 10, WPF, WinForms and WebView2, Windows services,
+              LibVLCSharp, xUnit.
 
        --design
               Hexagonal architecture, decisions written down as ADRs.
 
-       --test Vitest, Testing Library, Playwright, fast-check. Tests
-              first.
+       --test Vitest, Testing Library, Playwright, fast-check, node:test.
+              Tests first.
 
        --ship Multi-arch Docker images signed with cosign, with an SBOM
               and a vulnerability scan. OWASP ZAP in CI. release-please
@@ -55,7 +76,7 @@ OPTIONS
 
        --ops  One small production on OVHcloud: Caddy, Docker Compose,
               cloud-init, systemd timers, restic backups, secrets in sops
-              and age.
+              and age. Alerts sent to Telegram.
 
        --agents
               Claude Code with project skills, hooks and a review agent.
@@ -70,21 +91,32 @@ ENVIRONMENT
 
 FILES
        github.com/Irony42/EventSlide
-              Live photo wall for events. Self-hosted, or at eventslide.fr.
+              Live photo wall for events. Guests send photos from their
+              phone, with no app and no account. Self-hosted, or at
+              eventslide.fr. In seven languages.
+              Latest release: v3.25.2 (16 December 2026).
+
+       github.com/Irony42/faunix
+              Sorts trail-camera videos on Windows: imports the SD card,
+              names each file after the time it was filmed, sorts with
+              one key, exports clips to MP4. WPF, LibVLCSharp, ffmpeg.
 
        github.com/Irony42/Thermonitor
-              Live PC temperatures on Windows.
+              Live PC temperatures on Windows. LibreHardwareMonitor,
+              Server-Sent Events, charts drawn in canvas.
 
 SEE ALSO
-       eventslide(8), thermonitor(8), linkedin(7)
+       eventslide(8), faunix(1), thermonitor(8), linkedin(7)
 
 BUGS
        Report them in the issue tracker of the relevant repository.
 
-Laval                            November 2026                     IRONY42(1)
+Laval                            December 2026                     IRONY42(1)
 ```
 
 <samp>
 <a href="https://github.com/Irony42/EventSlide">eventslide</a> ·
+<a href="https://eventslide.fr">eventslide.fr</a> ·
+<a href="https://github.com/Irony42/faunix">faunix</a> ·
 <a href="https://github.com/Irony42/Thermonitor">thermonitor</a>
 </samp>
