@@ -26,8 +26,26 @@ OPTIONS
               Scala (Akka HTTP), Node.js (Express, Koa, NestJS). MySQL,
               MongoDB, Redis.
 
-       --platform
-              AWS, Docker, Kubernetes, Terraform, Jenkins.
+       --aws  EKS, Aurora MySQL, ElastiCache (Redis), OpenSearch,
+              DynamoDB, S3 behind CloudFront, SNS, IAM. Production,
+              preprod, a pentest environment and a disaster-recovery
+              environment.
+
+       --kubernetes
+              About thirty services on EKS behind an NGINX ingress,
+              scaled by horizontal pod autoscalers and the cluster
+              autoscaler, with metrics-server, Prometheus and cron
+              jobs. Pods reach AWS through IAM roles for service
+              accounts.
+
+       --terraform
+              The AWS side as code: one module per component (EKS,
+              Aurora, ElastiCache, OpenSearch, DynamoDB, CDN, logs),
+              state in S3. The same code, with other variables, builds
+              the disaster-recovery environment.
+
+       --build
+              Docker, Jenkins.
 
        --sso  SAML, OpenID Connect, OAuth2.
 
