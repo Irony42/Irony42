@@ -35,19 +35,22 @@ OPTIONS
        --node Node.js 24, Express, Hono, Zod, SQLite. sharp and ffmpeg
               for photos and videos.
 
-       --web  React, Vite, TanStack Query, Astro, service workers. Pages
-              checked with axe (WCAG 2.2 AA) and Lighthouse.
+       --web  React, Vite, TanStack Query, Astro, Svelte 5, service
+              workers. Pages checked with axe (WCAG 2.2 AA) and
+              Lighthouse. Interfaces in seven languages.
 
-       --edge Cloudflare Workers, Durable Objects.
+       --edge Cloudflare Workers: cron triggers, static assets, Durable
+              Objects.
 
        --dotnet
-              C#, .NET 10, WinForms and WebView2, xUnit.
+              C#, .NET 10, WPF, WinForms and WebView2, Windows services,
+              LibVLCSharp, xUnit.
 
        --design
               Hexagonal architecture, decisions written down as ADRs.
 
-       --test Vitest, Testing Library, Playwright, fast-check. Tests
-              first.
+       --test Vitest, Testing Library, Playwright, fast-check, node:test.
+              Tests first.
 
        --ship Multi-arch Docker images signed with cosign, with an SBOM
               and a vulnerability scan. OWASP ZAP in CI. release-please
@@ -55,7 +58,7 @@ OPTIONS
 
        --ops  One small production on OVHcloud: Caddy, Docker Compose,
               cloud-init, systemd timers, restic backups, secrets in sops
-              and age.
+              and age. Alerts sent to Telegram.
 
        --agents
               Claude Code with project skills, hooks and a review agent.
@@ -70,21 +73,61 @@ ENVIRONMENT
 
 FILES
        github.com/Irony42/EventSlide
-              Live photo wall for events. Self-hosted, or at eventslide.fr.
+              Live photo wall for events. Guests send photos from their
+              phone, with no app and no account. Self-hosted, or at
+              eventslide.fr. In seven languages.
+              Latest release: v3.25.2 (16 December 2026).
+
+       github.com/Irony42/faunix
+              Sorts trail-camera videos on Windows: imports the SD card,
+              names each file after the time it was filmed, sorts with
+              one key, exports clips to MP4. WPF, LibVLCSharp, ffmpeg.
 
        github.com/Irony42/Thermonitor
-              Live PC temperatures on Windows.
+              Live PC temperatures on Windows. LibreHardwareMonitor,
+              Server-Sent Events, charts drawn in canvas.
+
+   Private repositories
+       hystoir
+              Go back to any day, year or decade: events, number-one
+              songs, prices, weather. Astro and Svelte, data imported
+              from Wikidata and Wikimedia, served by a Cloudflare Worker.
+
+       wattor
+              Power use of the PC and what it costs, priced with EDF
+              Tempo. A Windows service records it, a WebView2 window
+              shows it. .NET 10, SQLite.
+
+       extinctor
+              Telegram bot: turn the water heater off on EDF Tempo red
+              days. Cloudflare Worker with a cron trigger.
+
+       plantator
+              One HTML file, read on a phone in the field, to plant
+              1,020 trees.
+
+       eventslide-site, eventslide-infra
+              The marketing site of EventSlide (Astro, seven languages)
+              and the ops of its hosted instance.
+
+HISTORY
+       2013   Joins Shortways.
+       2023   First EventSlide, written in Deno.
+       2026   EventSlide rebuilt on Node.js: 2.0 in September, 3.0 in
+              October. Thermonitor, Hystoir, Wattor and Faunix follow.
 
 SEE ALSO
-       eventslide(8), thermonitor(8), linkedin(7)
+       eventslide(8), faunix(1), thermonitor(8), linkedin(7)
 
 BUGS
        Report them in the issue tracker of the relevant repository.
 
-Laval                            November 2026                     IRONY42(1)
+Laval                            December 2026                     IRONY42(1)
 ```
 
 <samp>
 <a href="https://github.com/Irony42/EventSlide">eventslide</a> ·
+<a href="https://eventslide.fr">eventslide.fr</a> ·
+<a href="https://github.com/Irony42/faunix">faunix</a> ·
 <a href="https://github.com/Irony42/Thermonitor">thermonitor</a>
 </samp>
