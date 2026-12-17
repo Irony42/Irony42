@@ -1,6 +1,7 @@
 // Updates the "Latest release" line of README.md from the latest EventSlide
-// release, and the date in the man-page footer to that release's month.
-// Leaves the file untouched when the release has not changed.
+// release, and the date in the man-page footer to that release's month
+// (the date of a man page is the date of its last change).
+// Leaves the file untouched when both already match.
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const README = new URL('../../README.md', import.meta.url)
@@ -24,15 +25,19 @@ const before = readFileSync(README, 'utf8')
 const releaseLine = /Latest release: v\d+\.\d+\.\d+ \([^)]*\)\./
 if (!releaseLine.test(before)) throw new Error('Release line not found in README.md')
 
-let after = before.replace(releaseLine, `Latest release: ${tag} (${day}).`)
+const footerLine = /^Laval +\S.*? +IRONY42\(1\)(?=\r?$)/m
+if (!footerLine.test(before)) throw new Error('Footer line not found in README.md')
+
+const start = Math.floor((WIDTH - month.length) / 2) + 1
+const footer = (LEFT.padEnd(start) + month).padEnd(WIDTH - RIGHT.length) + RIGHT
+
+const after = before
+  .replace(releaseLine, `Latest release: ${tag} (${day}).`)
+  .replace(footerLine, footer)
 if (after === before) {
   console.log(`Already at ${tag}`)
   process.exit(0)
 }
-
-const start = Math.floor((WIDTH - month.length) / 2) + 1
-const footer = LEFT.padEnd(start) + month
-after = after.replace(/^Laval +\S.* +IRONY42\(1\)$/m, footer.padEnd(WIDTH - RIGHT.length) + RIGHT)
 
 writeFileSync(README, after)
 console.log(`README.md now shows ${tag} (${day})`)
