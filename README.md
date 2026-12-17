@@ -105,35 +105,6 @@ FILES
               Live PC temperatures on Windows. LibreHardwareMonitor,
               Server-Sent Events, charts drawn in canvas.
 
-   Private repositories
-       hystoir
-              Go back to any day, year or decade: events, number-one
-              songs, prices, weather. Astro and Svelte, data imported
-              from Wikidata and Wikimedia, served by a Cloudflare Worker.
-
-       wattor
-              Power use of the PC and what it costs, priced with EDF
-              Tempo. A Windows service records it, a WebView2 window
-              shows it. .NET 10, SQLite.
-
-       extinctor
-              Telegram bot: turn the water heater off on EDF Tempo red
-              days. Cloudflare Worker with a cron trigger.
-
-       plantator
-              One HTML file, read on a phone in the field, to plant
-              1,020 trees.
-
-       eventslide-site, eventslide-infra
-              The marketing site of EventSlide (Astro, seven languages)
-              and the ops of its hosted instance.
-
-HISTORY
-       2013   Joins Shortways.
-       2023   First EventSlide, written in Deno.
-       2026   EventSlide rebuilt on Node.js: 2.0 in September, 3.0 in
-              October. Thermonitor, Hystoir, Wattor and Faunix follow.
-
 SEE ALSO
        eventslide(8), faunix(1), thermonitor(8), linkedin(7)
 
