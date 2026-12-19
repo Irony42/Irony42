@@ -94,7 +94,7 @@ FILES
               Live photo wall for events. Guests send photos from their
               phone, with no app and no account. Self-hosted, or at
               eventslide.fr. In seven languages.
-              Latest release: v3.25.2 (16 December 2026).
+              Latest release: v3.26.1 (19 December 2026).
 
        github.com/Irony42/faunix
               Sorts trail-camera videos on Windows: imports the SD card,
